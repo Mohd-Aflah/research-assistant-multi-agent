@@ -28,6 +28,6 @@ export async function research(client, topic, send, signal) {
   const report = text(r); send({ done: { report, title: p.title, bad: invented(report, sources.length), cutOff: r.stop_reason === 'max_tokens' } });
 }
 export function explain(e) {
-  if (e instanceof UserError) return e.message; if (e instanceof Anthropic.AuthenticationError) return 'The API key was not accepted. Check ANTHROPIC_API_KEY and restart the app.'; if (e instanceof Anthropic.RateLimitError) return 'Too many requests right now. Wait a minute and try again.';
+  if (e instanceof UserError) return e.message; if (e?.name === 'CredentialsError') return 'No API key or sign-in was found. Set ANTHROPIC_API_KEY, or run ant auth login, then restart the app.'; if (e instanceof Anthropic.AuthenticationError) return 'The API key was not accepted. Check ANTHROPIC_API_KEY and restart the app.'; if (e instanceof Anthropic.RateLimitError) return 'Too many requests right now. Wait a minute and try again.';
   if (e instanceof Anthropic.BadRequestError) return /credit/i.test(e.message) ? 'The API account has no credit left.' : 'The request was refused. Check that web search is turned on for your API account.'; if (e instanceof Anthropic.APIConnectionError) return 'The model could not be reached. Check your connection.'; if (e instanceof Anthropic.APIError) return 'The model service had a problem. Try again shortly.'; return 'Something went wrong. Try again.';
 }
