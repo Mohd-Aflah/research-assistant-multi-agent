@@ -5,9 +5,10 @@
 | File | Purpose |
 |---|---|
 | `src/research.js` | Planner, researchers, numbering and writer |
+| `src/check.js` | The source check |
 | `src/server.js` | Local web server |
 | `public/` | The page |
-| `test/research.test.js` | Tests |
+| `test/` | Tests |
 
 ## Settings
 
@@ -34,6 +35,10 @@ To spend less, lower `max_uses` in `src/research.js`, which limits searches per 
 | `error` | What went wrong |
 
 Closing the page stops the research.
+
+## Source check
+
+`check()` in `src/check.js` uses no model. It splits the report into sentences, leaving out headings and the last section on what is uncertain. A sentence counts as sourced when it names a real source number. Each figure in a sourced sentence is then looked for in the text that the search tool quoted from that same source. Sentences with no source, or with a figure that was not found, are listed for you to look at again.
 
 ## Support
 

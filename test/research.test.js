@@ -119,6 +119,7 @@ test('plans, searches in parallel, then writes from real sources only', async ()
     ['https://site/q1', 'https://site/q2'],
   );
   assert.deepEqual(out.at(-1).done.bad, [9]);
+  assert.deepEqual([out.at(-1).done.check.claims, out.at(-1).done.check.cited], [1, 1]);
   const resumed = calls.find((c) => c.tools && c.messages.length === 2);
   assert.equal(resumed.messages[1].role, 'assistant');
   assert.match(calls.at(-1).messages[0].content, /Note\.\[1\]/);

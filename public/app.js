@@ -35,6 +35,21 @@ const host = (u) => {
     return '';
   }
 };
+/** What an automatic comparison of the report with its sources found. */
+function showCheck(c) {
+  const look = c.look.map((l) => el('li', '', l.text, el('small', '', l.why)));
+  $('check').replaceChildren(
+    el('h2', '', 'Source check'),
+    el('p', '', `${c.cited} of ${c.claims} sentences name a source.`),
+    ...(c.figures
+      ? [el('p', '', `${c.found} of ${c.figures} figures appear in the text quoted from their source.`)]
+      : []),
+    ...(look.length
+      ? [el('details', '', el('summary', '', `Look again at ${look.length}`), el('ul', '', ...look))]
+      : []),
+  );
+  $('check').hidden = false;
+}
 export function handle(m) {
   const card = (i) => $('team').children[i]?.lastChild;
   if (m.plan) {
@@ -70,6 +85,7 @@ export function handle(m) {
     result = m.done;
     render(result.report);
     $('save').hidden = false;
+    showCheck(result.check);
     $('msg').textContent = [
       result.cutOff ? 'The report was cut short.' : 'Done. Check the sources before you rely on it.',
       result.bad.length
@@ -85,7 +101,7 @@ $('go').onsubmit = async (e) => {
   const topic = $('topic').value.trim();
   if (!topic) return;
   $('run').disabled = true;
-  $('paper').hidden = $('team').hidden = $('save').hidden = true;
+  $('paper').hidden = $('team').hidden = $('save').hidden = $('check').hidden = true;
   $('report').replaceChildren();
   sources = [];
   result = null;
