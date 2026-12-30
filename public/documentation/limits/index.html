@@ -38,16 +38,22 @@
 <li>Reports can be wrong or miss things. Open the sources before relying on them</li>
 <li>A citation shows where a claim was drawn from, not that the claim is right</li>
 <li>The source check is an automatic comparison of figures and citation numbers. It does not check meaning, and search results quote only part of a page, so a figure it cannot find may still be right</li>
-<li>Each report uses several model calls and up to five searches per researcher, all billed to your API account</li>
-<li>Your topic is sent to Anthropic&#39;s API and used for web searches</li>
-<li>The default model, Claude Opus 5.6, needs 30-day data retention on the API account</li>
+<li>Small local models are weaker than Claude and make more mistakes. The free way was tested only against a stand-in for Ollama, not with a real model, and its quality has not been measured</li>
+<li>A local model needs a few GB of memory and can take minutes for one answer</li>
+<li>With the local model, the search words it writes about your topic go to Wikipedia and arXiv. With your own files, nothing leaves the computer</li>
+<li>Wikipedia is written by volunteers, and many arXiv papers have not been reviewed. Only the English Wikipedia and the summaries of papers are read, not the papers</li>
+<li>With Claude, each report uses several model calls and up to five searches per researcher, all billed to your API account. Your topic is sent to Anthropic&#39;s API and used for web searches</li>
+<li>The default Claude model, Claude Opus 5.6, needs 30-day data retention on the API account</li>
 <li>For use on your own computer. It has no sign-in, so do not put it on a public server</li>
 </ul>
 
 <h2 id="credits">Credits</h2>
 <ul>
 <li>Typeface <a href="https://github.com/uswds/public-sans">Public Sans</a>, SIL Open Font Licence, and icons from <a href="https://phosphoricons.com">Phosphor</a>, MIT</li>
-<li>AI model and web search: <a href="https://platform.claude.com/docs">Claude API</a> by Anthropic</li>
+<li>Free local model: <a href="https://github.com/ollama/ollama">Ollama</a>, MIT Licence, with <a href="https://ollama.com/library/ministral-3:3b">Ministral 3 3B</a> by Mistral AI, Apache 2.0. Neither is included here</li>
+<li>Free sources: <a href="https://www.wikipedia.org">Wikipedia</a>, whose text is under CC BY-SA 4.0, and <a href="https://arxiv.org">arXiv</a>. Thank you to arXiv for use of its open access interoperability. Neither supports or has checked this project</li>
+<li>The samples in <code>test/samples</code> name their own sources and licences</li>
+<li>Paid AI model and web search: <a href="https://platform.claude.com/docs">Claude API</a> by Anthropic</li>
 </ul>
 
 <h2 id="licence-and-copyright">Licence and copyright</h2>

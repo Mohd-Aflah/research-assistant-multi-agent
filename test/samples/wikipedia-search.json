@@ -1,0 +1,62 @@
+{
+ "batchcomplete": true,
+ "continue": {
+  "gsroffset": 3,
+  "continue": "gsroffset||"
+ },
+ "query": {
+  "pages": [
+   {
+    "pageid": 32236,
+    "ns": 0,
+    "title": "Urban heat island",
+    "index": 1,
+    "extract": "The urban heat island (UHI) effect is a meteorological and climatological phenomenon in which urban areas experience significantly warmer temperatures than surrounding rural areas. The temperature difference is usually larger at night than during the day, and is most apparent when winds are weak, under block conditions, noticeably during the summer and winter.",
+    "contentmodel": "wikitext",
+    "pagelanguage": "en",
+    "pagelanguagehtmlcode": "en",
+    "pagelanguagedir": "ltr",
+    "touched": "2026-12-30T17:56:31Z",
+    "lastrevid": 1394092738,
+    "length": 120854,
+    "fullurl": "https://en.wikipedia.org/wiki/Urban_heat_island",
+    "editurl": "https://en.wikipedia.org/w/index.php?title=Urban_heat_island&action=edit",
+    "canonicalurl": "https://en.wikipedia.org/wiki/Urban_heat_island"
+   },
+   {
+    "pageid": 610845,
+    "ns": 0,
+    "title": "Urban forestry",
+    "index": 3,
+    "extract": "Urban forestry is the care and management of single trees and tree populations in urban settings for the purpose of improving the urban environment. Also called urban tree canopy, urban forestry involves both planning and management, including the programming of care and maintenance operations of the urban forest.",
+    "contentmodel": "wikitext",
+    "pagelanguage": "en",
+    "pagelanguagehtmlcode": "en",
+    "pagelanguagedir": "ltr",
+    "touched": "2026-12-28T16:53:11Z",
+    "lastrevid": 1393318870,
+    "length": 168693,
+    "fullurl": "https://en.wikipedia.org/wiki/Urban_forestry",
+    "editurl": "https://en.wikipedia.org/w/index.php?title=Urban_forestry&action=edit",
+    "canonicalurl": "https://en.wikipedia.org/wiki/Urban_forestry"
+   },
+   {
+    "pageid": 75167447,
+    "ns": 0,
+    "title": "Urban forest inequity",
+    "index": 2,
+    "extract": "Urban forest inequity, also known as shade inequity or tree canopy inequity, is the inequitable distribution of trees, with their associated benefits, across metropolitan areas. Urban forest inequity is often seen as a form of environmental injustice because lower-income communities and marginalized groups commonly receive less of the social, environmental, and health benefits urban forests provide.",
+    "contentmodel": "wikitext",
+    "pagelanguage": "en",
+    "pagelanguagehtmlcode": "en",
+    "pagelanguagedir": "ltr",
+    "touched": "2026-12-23T23:00:37Z",
+    "lastrevid": 1387426997,
+    "length": 48344,
+    "fullurl": "https://en.wikipedia.org/wiki/Urban_forest_inequity",
+    "editurl": "https://en.wikipedia.org/w/index.php?title=Urban_forest_inequity&action=edit",
+    "canonicalurl": "https://en.wikipedia.org/wiki/Urban_forest_inequity"
+   }
+  ]
+ }
+}

@@ -33,25 +33,59 @@
 <article class="prose">
 <h1>Run it</h1>
 <p class="lead">Use the check on the public page, or run the agents on your computer.</p>
-<p>The <a href="https://research.aflah.xyz/">public page</a> shows a made-up run and has the source check for your own text.</p>
-<p>To research a topic, run it on your computer. You need Node.js 20 or newer and a Claude API account with web search turned on.</p>
+<p>The <a href="https://research.aflah.xyz/">public page</a> shows a made-up run and has the source check for your own text. To research a topic, run it on your computer.</p>
+<p>The free way does the research with a language model on your own computer. It needs no account and no payment. Install <a href="https://nodejs.org">Node.js 20 or newer</a> and <a href="https://ollama.com">Ollama</a>, then:</p>
+<pre><code class="language-bash">ollama pull ministral-3:3b
+npm install
+npm start
+</code></pre>
+<p>Then open <a href="http://localhost:3000">http://localhost:3000</a>. The page says which AI answers.</p>
+<p><a href="https://ollama.com/library/ministral-3:3b">Ministral 3 3B</a> is a 3.0 GB download under the Apache 2.0 licence and needs Ollama 0.13.1 or newer. It was chosen as small enough for a laptop with 8 GB of memory, but that has not been tried. Small models are weaker than Claude. How good this one is here has not been measured.</p>
+<p>The local model takes its facts from Wikipedia and arXiv, which are free and need no account, or from text files that you choose. One report can take many minutes.</p>
+<h3 id="with-claude-which-is-paid">With Claude, which is paid</h3>
+<p>You need a Claude API account with web search turned on.</p>
 <pre><code class="language-bash">npm install
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 npm start
 </code></pre>
-<p>Then open <a href="http://localhost:3000">http://localhost:3000</a>.</p>
+<p>Once a key or sign-in is found, Claude answers and your account is billed. Start the app with <code>AI=local</code> to keep to the free model.</p>
 
 <h2 id="settings">Settings</h2>
-<div class="scroll"><table><thead><tr><th>Variable</th><th>Meaning</th><th>Default</th></tr></thead><tbody><tr><td><code>ANTHROPIC_API_KEY</code></td><td>Your API key, if you do not use <code>ant auth login</code></td><td>none</td></tr><tr><td><code>MODEL</code></td><td>Model to use</td><td><code>claude-opus-5-6</code></td></tr><tr><td><code>PORT</code></td><td>Port to listen on</td><td><code>3000</code></td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Variable</th><th>Meaning</th><th>Default</th></tr></thead><tbody><tr><td><code>AI</code></td><td><code>local</code> or <code>claude</code>. Without it, the local model answers when Claude has no key or sign-in and Ollama is running</td><td>none</td></tr><tr><td><code>LOCAL_MODEL</code></td><td>Local model to use, by its name in the <a href="https://ollama.com/library">Ollama library</a></td><td><code>ministral-3:3b</code></td></tr><tr><td><code>LOCAL_CONTEXT</code></td><td>How much text the local model can hold, in tokens (parts of words). More needs more memory</td><td><code>8192</code></td></tr><tr><td><code>CONTACT</code></td><td>An address that is given to Wikipedia and arXiv, see Free sources</td><td>none</td></tr><tr><td><code>ANTHROPIC_API_KEY</code></td><td>Your API key, if you do not use <code>ant auth login</code></td><td>none</td></tr><tr><td><code>MODEL</code></td><td>Claude model to use</td><td><code>claude-opus-5-6</code></td></tr><tr><td><code>PORT</code></td><td>Port to listen on</td><td><code>3000</code></td></tr></tbody></table></div>
+<p>In Bash, write a setting before the command: <code>AI=local npm start</code>. In PowerShell, use <code>$env:AI = &#39;local&#39;; npm start</code>.</p>
+
+<h2 id="the-local-model">The local model</h2>
+<p><code>src/local.js</code> talks to <a href="https://docs.ollama.com/api">Ollama</a> at <code>http://127.0.0.1:11434</code>, on the same computer. Only the search words go out, to Wikipedia and arXiv, and with your own files nothing does.</p>
+<ul>
+<li>Ollama is given the form that the reply must have. The program checks each reply against that form again, asks once more when it does not fit, and then gives up with a message</li>
+<li>A reply that was cut off, or that stopped before its last line, is not shown as complete</li>
+<li>Text that is too long is refused, not shortened without a word. An older Ollama may not know this setting</li>
+<li>Models that run on Ollama&#39;s own servers are refused, because your text would leave the computer</li>
+<li>Stopping or closing the page ends the request to Ollama</li>
+</ul>
+<p>These paths were tested only against <code>standin/ollama.js</code>, a small stand-in that holds no model. The app has not yet been run with a real Ollama, and the quality of the replies has not been measured.</p>
+
+<h2 id="free-sources">Free sources</h2>
+<p>For each question the program fetches the openings of three Wikipedia articles, the whole text of the first, and the summaries of three arXiv papers. It keeps to the rules of both:</p>
+<ul>
+<li>One request at a time to each site. Answers are kept in memory, so the same page is seldom asked for twice</li>
+<li><a href="https://info.arxiv.org/help/api/tou.html">arXiv</a> asks for three seconds between requests</li>
+<li><a href="https://www.mediawiki.org/wiki/API:Etiquette">Wikipedia</a> allows few requests a minute to a program that gives no contact address, so the app waits six and a half seconds between them</li>
+<li>The app calls itself <code>local-research-bot</code> and sends nothing about you. If you set <code>CONTACT</code> to an address of yours, both sites receive it, and the wait for Wikipedia becomes one second</li>
+<li>When a site asks for fewer requests, the app stops asking for as long as it says</li>
+</ul>
+<p>Instead of these you can choose up to ten of your own text files, 2 MB together.</p>
 
 <h2 id="what-a-report-costs">What a report costs</h2>
+<p>With the local model a report costs nothing but electricity and time. With Claude:</p>
 <div class="scroll"><table><thead><tr><th>Step</th><th>Model calls</th><th>Web searches</th></tr></thead><tbody><tr><td>Plan</td><td>1</td><td>none</td></tr><tr><td>Research, for each of 1 to 5 questions</td><td>1, up to 5 when a long search pauses</td><td>up to 5 in each call</td></tr><tr><td>Write</td><td>1</td><td>none</td></tr></tbody></table></div>
 <p>Both are billed to your own API account. To spend less, lower <code>max_uses</code> in <code>src/research.js</code>, which limits the searches in one call. The source check costs nothing.</p>
 
 <h2 id="messages-from-the-server">Messages from the server</h2>
-<p><code>POST /api/research</code> with <code>{&quot;topic&quot;:&quot;...&quot;}</code> returns one JSON object per line:</p>
-<div class="scroll"><table><thead><tr><th>Key</th><th>Meaning</th></tr></thead><tbody><tr><td><code>plan</code></td><td>Title and questions</td></tr><tr><td><code>search</code></td><td>A researcher searched for something</td></tr><tr><td><code>found</code></td><td>A researcher finished or failed</td></tr><tr><td><code>sources</code></td><td>Numbered list of pages</td></tr><tr><td><code>text</code></td><td>Next piece of the report</td></tr><tr><td><code>done</code></td><td>Full report, and citation numbers that matched no source</td></tr><tr><td><code>error</code></td><td>What went wrong</td></tr></tbody></table></div>
-<p>Closing the page stops the research.</p>
+<p><code>GET /api/ai</code> says who answers: <code>kind</code> (<code>local</code> or <code>claude</code>), <code>model</code>, and <code>problem</code> when something is missing.</p>
+<p><code>POST /api/research</code> with <code>{&quot;topic&quot;:&quot;...&quot;}</code> returns one JSON object per line. For the local model, <code>files</code> can hold your own texts as <code>[{&quot;name&quot;:&quot;...&quot;,&quot;text&quot;:&quot;...&quot;}]</code>.</p>
+<div class="scroll"><table><thead><tr><th>Key</th><th>Meaning</th></tr></thead><tbody><tr><td><code>plan</code></td><td>Title and questions</td></tr><tr><td><code>search</code></td><td>A researcher searched for something</td></tr><tr><td><code>found</code></td><td>A researcher finished or failed</td></tr><tr><td><code>sources</code></td><td>Numbered list of pages</td></tr><tr><td><code>text</code></td><td>Next piece of the report</td></tr><tr><td><code>done</code></td><td>Full report, citation numbers that matched no source, and <code>dropped</code>, the facts the local model could not show in a source</td></tr><tr><td><code>error</code></td><td>What went wrong</td></tr></tbody></table></div>
+<p>Stop, or closing the page, ends the research.</p>
 
 <p class="next"><a href="../overview/">Back: Overview</a><a href="../source-check/">Next: Source check</a></p>
 </article>

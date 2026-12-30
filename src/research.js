@@ -1,5 +1,7 @@
 // One planner, several researchers working at once, one writer. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 import Anthropic from '@anthropic-ai/sdk';
+import { Local, LocalError } from './local.js';
+import { researchLocal } from './research-local.js';
 import { check } from '../public/check.js';
 export const MODEL = process.env.MODEL || 'claude-opus-5-6';
 export class UserError extends Error {}
@@ -118,7 +120,9 @@ export function number(findings) {
 export const invented = (report, count) => [
   ...new Set([...report.matchAll(/\[(\d+)\]/g)].map((m) => +m[1]).filter((n) => n < 1 || n > count)),
 ];
-export async function research(client, topic, send, signal) {
+export async function research(client, topic, send, signal, files = []) {
+  if (client instanceof Local) return researchLocal(client, topic, send, signal, files);
+  if (files.length) throw new UserError('Your own files are read only by the free local model, not by Claude.');
   const p = await plan(client, topic, signal);
   send({ plan: p });
   let failed = 0;
@@ -170,9 +174,9 @@ export async function research(client, topic, send, signal) {
   });
 }
 export function explain(e) {
-  if (e instanceof UserError) return e.message;
+  if (e instanceof UserError || e instanceof LocalError) return e.message;
   if (e?.name === 'CredentialsError')
-    return 'No API key or sign-in was found. Set ANTHROPIC_API_KEY, or run ant auth login, then restart the app.';
+    return 'No API key or sign-in was found. For the free local model, start Ollama. For Claude, set ANTHROPIC_API_KEY or run ant auth login, then restart the app.';
   if (e instanceof Anthropic.AuthenticationError)
     return 'The API key was not accepted. Check ANTHROPIC_API_KEY and restart the app.';
   if (e instanceof Anthropic.RateLimitError) return 'Too many requests right now. Wait a minute and try again.';

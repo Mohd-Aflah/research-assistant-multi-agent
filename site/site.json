@@ -13,8 +13,8 @@
   ],
   "docs": [
     { "slug": "overview", "title": "Overview", "lead": "From one topic to a report you can check.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
-    { "slug": "run", "title": "Run it", "lead": "Use the check on the public page, or run the agents on your computer.", "parts": [["README.md", "Run it"], ["docs/DOCUMENTATION.md", "Settings"], ["docs/DOCUMENTATION.md", "What a report costs"], ["docs/DOCUMENTATION.md", "Messages from the server"]] },
-    { "slug": "source-check", "title": "Source check", "lead": "How sentences and figures are compared with their sources, without a model.", "parts": [["docs/DOCUMENTATION.md", "Source check"], ["docs/DOCUMENTATION.md", "How sources get their numbers"]] },
+    { "slug": "run", "title": "Run it", "lead": "Use the check on the public page, or run the agents on your computer.", "parts": [["README.md", "Run it"], ["docs/DOCUMENTATION.md", "Settings"], ["docs/DOCUMENTATION.md", "The local model"], ["docs/DOCUMENTATION.md", "Free sources"], ["docs/DOCUMENTATION.md", "What a report costs"], ["docs/DOCUMENTATION.md", "Messages from the server"]] },
+    { "slug": "source-check", "title": "Source check", "lead": "How sentences and figures are compared with their sources, without a model.", "parts": [["docs/DOCUMENTATION.md", "Source check"], ["docs/DOCUMENTATION.md", "How sources get their numbers"], ["docs/DOCUMENTATION.md", "Steps with the local model"]] },
     { "slug": "code", "title": "Code and tests", "lead": "Where everything is, and what the tests cover.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
     { "slug": "limits", "title": "Limits", "lead": "What it cannot promise, and what is sent where.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
   ]

@@ -33,10 +33,13 @@
 <article class="prose">
 <h1>Source check</h1>
 <p class="lead">How sentences and figures are compared with their sources, without a model.</p>
-<p><code>check()</code> in <code>public/check.js</code> uses no model. It splits the report into sentences, leaving out headings and the last section on what is uncertain. A sentence counts as sourced when it names a real source number. Each figure in a sourced sentence is then looked for in the text that the search tool quoted from that same source. Sentences with no source, or with a figure that was not found, are listed for you to look at again.</p>
+<p><code>check()</code> in <code>public/check.js</code> uses no model. It splits the report into sentences, leaving out headings and the last section on what is uncertain. A sentence counts as sourced when it names a real source number. Each figure in a sourced sentence is then looked for in the text quoted from that same source, by the search tool or by the program. Sentences with no source, or with a figure that was not found, are listed for you to look at again.</p>
 
 <h2 id="how-sources-get-their-numbers">How sources get their numbers</h2>
-<p>The search tool says which page each part of the notes came from. <code>number()</code> in <code>src/research.js</code> gives every page one number, shared between researchers, and puts it into the notes. The writer sees only those notes. A number in the report that belongs to no page is removed and reported, so a source cannot be made up.</p>
+<p>The search tool, or the program with the local model, says which page each part of the notes came from. <code>number()</code> in <code>src/research.js</code> gives every page one number, shared between researchers, and puts it into the notes. The writer sees only those notes. A number in the report that belongs to no page is removed and reported, so a source cannot be made up.</p>
+
+<h2 id="steps-with-the-local-model">Steps with the local model</h2>
+<div class="scroll"><table><thead><tr><th>Step</th><th>Who does it</th></tr></thead><tbody><tr><td>Two or three questions with search words</td><td>Model</td></tr><tr><td>Fetch the pages, cut them into sentences and choose up to 24 that fit the question</td><td>Program</td></tr><tr><td>Point at up to four sentences by number and say each in its own words</td><td>Model</td></tr><tr><td>Copy the words of each sentence, check them against the page, and drop numbers that do not exist</td><td>Program</td></tr><tr><td>Use the words of the source when the model&#39;s own sentence holds a figure that the source does not</td><td>Program</td></tr><tr><td>One short paragraph for each question, and a short answer</td><td>Model</td></tr><tr><td>Source numbers, source check and the part on what is missing</td><td>Program</td></tr></tbody></table></div>
 
 <p class="next"><a href="../run/">Back: Run it</a><a href="../code/">Next: Code and tests</a></p>
 </article>

@@ -39,8 +39,10 @@
 
 <h2 id="features">Features</h2>
 <ul>
-<li>Three to five researchers working in parallel, each shown on its own card</li>
-<li>Numbered citations taken from the pages the search tool cited</li>
+<li>A free model on your own computer, or Claude, which is paid</li>
+<li>With Claude: three to five researchers search the web in parallel, each shown on its own card</li>
+<li>With the free model: two or three questions, one after the other, from Wikipedia and arXiv or from your own text files</li>
+<li>Numbered citations taken from the pages the program or the search tool found</li>
 <li>Citation numbers that match no source are removed and reported</li>
 <li>Check any report yourself: paste it with its sources and see which sentences to look at again. This needs no AI</li>
 <li>A source check after each report: how many sentences name a source, and whether each figure appears in the text quoted from it</li>
@@ -50,7 +52,7 @@
 
 <h2 id="how-it-works">How it works</h2>
 <p><span class="wide" style="display:block"><img src="../img/architecture.svg" alt="Architecture of Multi-Agent Research Assistant" loading="lazy"></span></p>
-<p>The planner returns a title and questions. Each researcher searches the web and writes notes. The program, not the model, numbers the cited pages. The writer sees only those notes and numbers.</p>
+<p>The planner returns a title and questions. With Claude, each researcher searches the web and writes notes. The program, not the model, numbers the cited pages. The writer sees only those notes and numbers. The local model works in smaller steps: the program fetches the pages and numbers their sentences, the model picks the ones that help, and the program copies the words of each one.</p>
 
 <p class="next"><span></span><a href="../run/">Next: Run it</a></p>
 </article>

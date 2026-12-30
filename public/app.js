@@ -10,7 +10,10 @@ const $ = (id) => document.getElementById(id),
   };
 /** The agents run on the local server, so the public page has none. */
 const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
+/** Who answers on this computer: a free local model or Claude. */
+let ai = { kind: 'none' };
 let sources = [],
+  stop = null,
   result = null,
   title = '';
 function render(text) {
@@ -67,7 +70,10 @@ export function handle(m) {
     $('team').replaceChildren(
       ...m.plan.questions.map((q) => el('li', '', el('span', '', q), el('small', '', 'Starting…'))),
     );
-    $('msg').textContent = `${m.plan.questions.length} researchers are searching the web.`;
+    $('msg').textContent =
+      ai.kind === 'local'
+        ? `${m.plan.questions.length} questions, answered one after the other on this computer. This can take many minutes.`
+        : `${m.plan.questions.length} researchers are searching the web.`;
   }
   if (m.search && card(m.search.i)) card(m.search.i).textContent = `Searched: ${m.search.query}`;
   if (m.found && card(m.found.i)) {
@@ -80,9 +86,11 @@ export function handle(m) {
       ...sources.map((s, i) => {
         const a = el('a', '', s.title);
         if (/^https?:/.test(s.url) && !/\.example$/.test(host(s.url))) a.href = s.url; // made-up pages have no address
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        const li = el('li', '', a, el('small', '', host(s.url)));
+        if (a.href) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+        const li = el('li', '', a, el('small', '', host(s.url) || 'Your file'));
         li.id = 's' + (i + 1);
         li.tabIndex = -1;
         return li;
@@ -101,6 +109,7 @@ export function handle(m) {
       result.bad.length
         ? `Removed ${result.bad.length} citation ${result.bad.length === 1 ? 'number' : 'numbers'} that matched no source.`
         : '',
+      result.dropped ? `Facts thrown away because their words were not in the source: ${result.dropped}.` : '',
     ]
       .filter(Boolean)
       .join(' ');
@@ -117,12 +126,19 @@ $('go').onsubmit = async (e) => {
   sources = [];
   result = null;
   $('msg').textContent = 'Planning the research.';
+  $('halt').hidden = false;
+  stop = new AbortController();
   let text = '';
   try {
+    await meet();
+    const own = ai.kind === 'local' && document.querySelector('[name=where]:checked').value === 'files',
+      files = own ? await Promise.all([...$('files').files].map(async (f) => ({ name: f.name, text: await f.text() }))) : [];
+    if (own && !files.length) throw new Error('Choose one or more text files first.');
     const r = await fetch('/api/research', {
       method: 'POST',
+      signal: stop.signal,
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ topic }),
+      body: JSON.stringify({ topic, ...(files.length && { files }) }),
     });
     if (!r.ok) throw new Error((await r.json()).error);
     let buf = '';
@@ -140,14 +156,17 @@ $('go').onsubmit = async (e) => {
     }
     if (!result) throw new Error('The research stopped early. Try again.');
   } catch (err) {
-    $('msg').textContent =
-      err instanceof TypeError ? 'The app is not responding. Check that it is still running.' : err.message;
+    $('msg').textContent = stop.signal.aborted
+      ? 'Stopped.'
+      : err instanceof TypeError ? 'The app is not responding. Check that it is still running.' : err.message;
   }
+  $('halt').hidden = true;
   $('run').disabled = $('replay').disabled = false;
 };
+$('halt').onclick = () => stop.abort();
 $('save').onclick = () => {
   const bad = new Set(result.bad),
-    md = `# ${title}\n\n${result.report.replace(/\[(\d+)\]/g, (m, n) => (bad.has(+n) ? '' : m))}\n\n## Sources\n\n${sources.map((s, i) => `${i + 1}. [${s.title.replace(/[[\]]/g, '')}](${s.url.replaceAll(')', '%29')})`).join('\n')}\n\nMade with Research Assistant, © Mohammed Aflah, support@aflah.xyz\n`,
+    md = `# ${title}\n\n${result.report.replace(/\[(\d+)\]/g, (m, n) => (bad.has(+n) ? '' : m))}\n\n## Sources\n\n${sources.map((s, i) => `${i + 1}. [${s.title.replace(/[[\]]/g, '')}]${/^https?:/.test(s.url) ? `(${s.url.replaceAll(')', '%29')})` : ''}`).join('\n')}\n\nMade with Research Assistant, © Mohammed Aflah, support@aflah.xyz\n`,
     a = el('a');
   a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }));
   a.download = (title.replace(/[^\p{L}\p{N}]+/gu, '-').slice(0, 60) || 'report') + '.md';
@@ -175,7 +194,27 @@ function example(delay) {
 }
 $('replay').onclick = () => example(matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700);
 example(0);
-if (!LOCAL) {
+/** Asks the local server who answers, and says what that means for your topic. */
+async function meet() {
+  try {
+    ai = await (await fetch('api/ai')).json();
+  } catch {
+    ai = { kind: 'none', problem: 'The app is not responding. Check that it is still running.' };
+  }
+  const own = document.querySelector('[name=where]:checked').value === 'files';
+  $('where').hidden = ai.kind !== 'local';
+  $('files').hidden = !own;
+  if (ai.kind === 'local')
+    $('lead').textContent = 'The model plans the questions, the program finds the pages, and the model writes.';
+  $('about').textContent =
+    ai.problem ??
+    (ai.kind === 'local'
+      ? `A free model on this computer (${ai.model}) answers. ${own ? 'Your topic and files do not leave this computer.' : 'The model sends nothing out. Only its search words go to Wikipedia and arXiv.'} Small models make more mistakes.`
+      : "Claude answers. Each report uses several web searches and model calls, billed to your API account. Your topic is sent to Anthropic's API.");
+}
+$('where').onchange = meet;
+if (LOCAL) meet();
+else {
   $('run').disabled = $('topic').readOnly = true;
   $('about').textContent =
     'This public page has no AI account behind it. Run the app on your computer to research your own topic. Below is a made-up run.';

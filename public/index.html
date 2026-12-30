@@ -37,11 +37,17 @@
       <section data-view="write" class="stack">
         <header class="head">
           <h1>Write a report</h1>
-          <p>One agent plans the questions, several search the web at the same time, and one writes.</p>
+          <p id="lead">One agent plans the questions, several search the web at the same time, and one writes.</p>
         </header>
         <form id="go" class="panel stack">
           <div class="field"><label for="topic">What do you want to know?</label><input id="topic" maxlength="2000" required placeholder="How do cities cut heat in summer?" /></div>
-          <div class="row"><button id="run" class="main">Research</button><button type="button" id="replay">Play the example</button></div>
+          <div class="row"><button id="run" class="main">Research</button><button type="button" id="halt" hidden>Stop</button><button type="button" id="replay">Play the example</button></div>
+          <fieldset id="where" hidden>
+            <legend>Sources</legend>
+            <label class="tick"><input type="radio" name="where" value="web" checked />Wikipedia and arXiv</label>
+            <label class="tick"><input type="radio" name="where" value="files" />My own text files</label>
+            <input type="file" id="files" multiple accept=".txt,.md,text/plain" aria-label="Text files" hidden />
+          </fieldset>
           <p id="about" class="quiet">Each report uses several web searches and model calls, billed to your API account. Your topic is sent to Anthropic's API.</p>
         </form>
         <p id="msg" role="status" class="note"></p>

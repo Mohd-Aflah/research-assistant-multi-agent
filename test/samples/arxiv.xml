@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/mheo/n8ABGbUHBuLQkyfob2FMFk</id>
+  <title>arXiv Query: search_query=all:urban AND all:heat AND all:trees&amp;id_list=&amp;start=0&amp;max_results=3</title>
+  <updated>2026-12-30T19:54:09Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:urban+AND+(all:heat+AND+all:trees)&amp;start=0&amp;max_results=3&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>3</opensearch:itemsPerPage>
+  <opensearch:totalResults>26</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2206.10954v2</id>
+    <title>Numerical simulation of the nocturnal cooling effect of urban trees considering the leaf area density distribution</title>
+    <updated>2022-06-23T04:55:57Z</updated>
+    <link href="https://arxiv.org/abs/2206.10954v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2206.10954v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The design of urban areas and building that utilizes the microclimatic effects of trees is a promising approach for reducing the severe heat stress caused by urban heat islands and global warming. Although trees can reduce heat stress through solar shading during the daytime, their influence on the air temperature under and around them during the nighttime, which is important for nighttime thermal comfort, has not yet been fully elucidated.</summary>
+    <category term="physics.geo-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-06-22T09:51:37Z</published>
+    <arxiv:comment>50 pages, 11 figures, Accepted manuscript of https://www.sciencedirect.com/science/article/pii/S1618866721004180</arxiv:comment>
+    <arxiv:primary_category term="physics.geo-ph"/>
+    <arxiv:journal_ref>Urban For. Urban Gree. 66 (2021) 127391</arxiv:journal_ref>
+    <arxiv:doi>10.1016/j.ufug.2021.127391</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.ufug.2021.127391" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2107.03182v1</id>
+    <title>Urban Tree Species Classification Using Aerial Imagery</title>
+    <updated>2021-07-07T12:30:22Z</updated>
+    <link href="https://arxiv.org/abs/2107.03182v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2107.03182v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Urban trees help regulate temperature, reduce energy consumption, improve urban air quality, reduce wind speeds, and mitigating the urban heat island effect. Urban trees also play a key role in climate change mitigation and global warming by capturing and storing atmospheric carbon-dioxide which is the largest contributor to greenhouse gases.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-07-07T12:30:22Z</published>
+    <arxiv:comment>International Conference on Machine Learning (ICML 2021), Workshop on Tackling Climate Change with Machine Learning</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    </entry>
+  </feed>
