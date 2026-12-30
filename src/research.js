@@ -1,6 +1,6 @@
 // One planner, several researchers working at once, one writer. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 import Anthropic from '@anthropic-ai/sdk';
-import { check } from './check.js';
+import { check } from '../public/check.js';
 export const MODEL = process.env.MODEL || 'claude-opus-5-6';
 export class UserError extends Error {}
 const EXTRA = { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' },

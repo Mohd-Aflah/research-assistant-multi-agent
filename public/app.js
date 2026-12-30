@@ -1,4 +1,6 @@
 // Browser side. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
+import { check, review } from './check.js';
+import { REPORT, RUN, SOURCES, TAMPERED, TOPIC } from './example.js';
 const $ = (id) => document.getElementById(id),
   el = (t, c, ...k) => {
     const e = document.createElement(t);
@@ -6,6 +8,8 @@ const $ = (id) => document.getElementById(id),
     e.append(...k);
     return e;
   };
+/** The agents run on the local server, so the public page has none. */
+const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
 let sources = [],
   result = null,
   title = '';
@@ -20,6 +24,11 @@ function render(text) {
       if (n && sources[n[1] - 1]) {
         const a = el('a', '', n[1]);
         a.href = '#s' + n[1];
+        a.onclick = (e) => {
+          e.preventDefault();
+          $('s' + n[1]).scrollIntoView({ block: 'center' });
+          $('s' + n[1]).focus();
+        };
         a.title = sources[n[1] - 1].title;
         e.append(el('sup', '', a));
       } else if (!n) e.append(part);
@@ -38,7 +47,7 @@ const host = (u) => {
 /** What an automatic comparison of the report with its sources found. */
 function showCheck(c) {
   const look = c.look.map((l) => el('li', '', l.text, el('small', '', l.why)));
-  $('check').replaceChildren(
+  $('checked').replaceChildren(
     el('h2', '', 'Source check'),
     el('p', '', `${c.cited} of ${c.claims} sentences name a source.`),
     ...(c.figures
@@ -48,7 +57,7 @@ function showCheck(c) {
       ? [el('details', '', el('summary', '', `Look again at ${look.length}`), el('ul', '', ...look))]
       : []),
   );
-  $('check').hidden = false;
+  $('checked').hidden = false;
 }
 export function handle(m) {
   const card = (i) => $('team').children[i]?.lastChild;
@@ -70,11 +79,12 @@ export function handle(m) {
     $('sources').replaceChildren(
       ...sources.map((s, i) => {
         const a = el('a', '', s.title);
-        a.href = /^https?:/.test(s.url) ? s.url : '#';
+        if (/^https?:/.test(s.url) && !/\.example$/.test(host(s.url))) a.href = s.url; // made-up pages have no address
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         const li = el('li', '', a, el('small', '', host(s.url)));
         li.id = 's' + (i + 1);
+        li.tabIndex = -1;
         return li;
       }),
     );
@@ -100,8 +110,9 @@ $('go').onsubmit = async (e) => {
   e.preventDefault();
   const topic = $('topic').value.trim();
   if (!topic) return;
-  $('run').disabled = true;
-  $('paper').hidden = $('team').hidden = $('save').hidden = $('check').hidden = true;
+  clearTimeout(timer);
+  $('run').disabled = $('replay').disabled = true;
+  $('paper').hidden = $('team').hidden = $('save').hidden = $('checked').hidden = true;
   $('report').replaceChildren();
   sources = [];
   result = null;
@@ -132,7 +143,7 @@ $('go').onsubmit = async (e) => {
     $('msg').textContent =
       err instanceof TypeError ? 'The app is not responding. Check that it is still running.' : err.message;
   }
-  $('run').disabled = false;
+  $('run').disabled = $('replay').disabled = false;
 };
 $('save').onclick = () => {
   const bad = new Set(result.bad),
@@ -143,3 +154,78 @@ $('save').onclick = () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
+
+// The example run
+let timer = 0;
+function example(delay) {
+  clearTimeout(timer);
+  $('topic').value = TOPIC;
+  $('paper').hidden = $('team').hidden = $('save').hidden = $('checked').hidden = true;
+  $('report').replaceChildren();
+  const step = (i) => {
+    if (i === RUN.length) {
+      $('msg').textContent = 'This is a made-up run about a made-up city. No model was called.';
+      return;
+    }
+    handle(RUN[i]);
+    if (delay) timer = setTimeout(step, delay, i + 1);
+    else step(i + 1);
+  };
+  step(0);
+}
+$('replay').onclick = () => example(matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700);
+example(0);
+if (!LOCAL) {
+  $('run').disabled = $('topic').readOnly = true;
+  $('about').textContent =
+    'This public page has no AI account behind it. Run the app on your computer to research your own topic. Below is a made-up run.';
+}
+
+// Check a report
+function compare() {
+  const quotes = $('quotes')
+      .value.split(/\n\s*\n/)
+      .map((q) => q.trim())
+      .filter(Boolean),
+    text = $('text').value,
+    all = review(text, quotes),
+    c = check(text, quotes);
+  $('verdict').textContent = !all.length
+    ? 'Paste a report to check it'
+    : c.look.length
+      ? `Look again at ${c.look.length} of ${c.claims} sentences`
+      : `All ${c.claims} sentences name a source that holds their figures`;
+  $('counts').textContent = all.length
+    ? `${c.cited} of ${c.claims} sentences name a source. ${c.found} of ${c.figures} figures were found in it.`
+    : '';
+  $('lines').replaceChildren(
+    ...all.map((s) => {
+      const bad = !s.used.length || s.missing.length > 0,
+        from = `ource ${s.used.join(', ')}`;
+      return el(
+        'li',
+        bad ? 'bad' : 'good',
+        el('b', '', bad ? '✕' : '✓'),
+        el('span', '', s.text),
+        el(
+          'small',
+          '',
+          !s.used.length
+            ? 'No source named'
+            : s.missing.length
+              ? `Not in s${from}: ${s.missing.join(', ')}`
+              : `S${from}${s.stated.length ? `, ${s.stated.length} ${s.stated.length === 1 ? 'figure' : 'figures'} found` : ''}`,
+        ),
+      );
+    }),
+  );
+}
+$('text').oninput = $('quotes').oninput = compare;
+const load = (report) => {
+  $('text').value = report;
+  $('quotes').value = SOURCES.map((s) => s.quote).join('\n\n');
+  compare();
+};
+$('sound').onclick = () => load(REPORT);
+$('tampered').onclick = () => load(TAMPERED);
+load(TAMPERED);

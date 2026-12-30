@@ -1,0 +1,31 @@
+name: Publish page
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['public/**', '.github/workflows/pages.yml']
+permissions: {}
+concurrency: pages
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  # A separate job, because in the same job GitHub looked for the upload before it was listed.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.site.outputs.page_url }}
+    steps:
+      - id: site
+        uses: actions/deploy-pages@v4

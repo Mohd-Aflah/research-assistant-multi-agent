@@ -2,43 +2,105 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Research assistant by Mohammed Aflah</title>
-    <meta name="author" content="Mohammed Aflah" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='3' fill='%23f3c623'/><path d='M7 9h18M7 16h18M7 23h10' stroke='%23142a1f' stroke-width='3'/></svg>"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- kit -->
+<title>Multi-Agent Research Assistant</title>
+<meta name="description" content="One agent plans, several research the web at the same time, one writes a report with numbered sources. A program then checks each sentence and figure against its source.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://research.aflah.xyz/">
+<meta property="og:title" content="Multi-Agent Research Assistant"><meta property="og:description" content="One agent plans, several research the web at the same time, one writes a report with numbered sources. A program then checks each sentence and figure against its source."><meta property="og:image" content="https://research.aflah.xyz/kit/preview.png"><meta name="twitter:card" content="summary_large_image">
+<style>html{--h:160}</style>
+<link rel="icon" href="./kit/icon.svg">
+<link rel="stylesheet" href="./kit/kit.css">
+<script src="./kit/kit.js" data-views="write source-check agents"></script>
+<!-- end of kit -->
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <header>
-      <h1>Research assistant</h1>
-      <form id="go">
-        <label for="topic">What do you want to know?</label>
-        <div>
-          <input id="topic" maxlength="2000" required placeholder="How do cities cut heat in summer?" /><button
-            id="run"
-          >
-            Research
-          </button>
+  <body class="frame">
+    <!-- frame -->
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> Multi-Agent Research Assistant</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> Multi-Agent Research Assistant</a>
+  <nav aria-label="Main">
+    <div><p>Research</p><a href="./#write" data-for="write"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg> Write a report</a><a href="./#source-check" data-for="source-check"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/></svg> Check a report</a><a href="./#agents" data-for="agents"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></svg> The agents</a></div>
+    <div><p>Read</p><a href="./documentation/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/research-assistant-multi-agent"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>Reports can be wrong. Open the sources before you rely on them.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<!-- end of frame -->
+    <main id="main" tabindex="-1">
+      <section data-view="write" class="stack">
+        <header class="head">
+          <h1>Write a report</h1>
+          <p>One agent plans the questions, several search the web at the same time, and one writes.</p>
+        </header>
+        <form id="go" class="panel stack">
+          <div class="field"><label for="topic">What do you want to know?</label><input id="topic" maxlength="2000" required placeholder="How do cities cut heat in summer?" /></div>
+          <div class="row"><button id="run" class="main">Research</button><button type="button" id="replay">Play the example</button></div>
+          <p id="about" class="quiet">Each report uses several web searches and model calls, billed to your API account. Your topic is sent to Anthropic's API.</p>
+        </form>
+        <p id="msg" role="status" class="note"></p>
+        <ol id="team" hidden></ol>
+        <div id="paper" hidden>
+          <article id="report" class="panel"></article>
+          <aside class="panel">
+            <h2>Sources</h2>
+            <ol id="sources"></ol>
+            <section id="checked" hidden></section>
+            <button id="save" type="button" hidden>Save as Markdown</button>
+          </aside>
         </div>
-      </form>
-      <p id="msg" role="status">
-        Each report uses several web searches and model calls, so it costs more than a single question.
-      </p>
-    </header>
-    <ol id="team" hidden></ol>
-    <main id="paper" hidden>
-      <article id="report"></article>
-      <aside>
-        <h2>Sources</h2>
-        <ol id="sources"></ol>
-        <section id="check" hidden></section>
-        <button id="save" type="button" hidden>Save as Markdown</button>
-      </aside>
+      </section>
+      <section data-view="source-check" class="stack">
+        <header class="head">
+          <h1>Check a report</h1>
+          <p>Each sentence must name a source, and its figures must appear in it. This runs in your browser, without AI.</p>
+        </header>
+        <div class="cols">
+          <section class="panel stack">
+            <div class="row"><button type="button" id="tampered">A report with mistakes</button><button type="button" id="sound">The same, correct</button></div>
+            <div class="field"><label for="text">Report, with source numbers such as [1]</label><textarea id="text" rows="12"></textarea></div>
+            <div class="field"><label for="quotes">Text of the sources, in order, with an empty line between them</label><textarea id="quotes" rows="9"></textarea></div>
+          </section>
+          <section class="panel" aria-live="polite">
+            <h2 id="verdict"></h2>
+            <p id="counts" class="quiet"></p>
+            <ul id="lines"></ul>
+          </section>
+        </div>
+        <p class="note">The check compares numbers and source numbers, not meaning. A figure it cannot find may still be right, and a sentence that passes may still be wrong.</p>
+      </section>
+      <section data-view="agents" class="stack">
+        <header class="head">
+          <h1>The agents</h1>
+          <p>Each one sees only what it needs. The program between them does the counting.</p>
+        </header>
+        <section class="panel scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Who</th><th scope="col">Gets</th><th scope="col">Does</th><th scope="col">Cannot</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Planner</th><td>Your topic</td><td>Splits it into questions that do not overlap</td><td>Search the web, or ask more than five questions</td></tr>
+              <tr><th scope="row">Researchers</th><td>One question each</td><td>Search the web and write short notes with dates and figures</td><td>See each other's work, or search without limit</td></tr>
+              <tr><th scope="row">Program</th><td>All notes and the pages they came from</td><td>Gives each page one number and puts it into the notes</td><td>Add or change a claim</td></tr>
+              <tr><th scope="row">Writer</th><td>The numbered notes</td><td>Writes the report and says what is uncertain</td><td>Search, or use a source that is not in the notes</td></tr>
+              <tr><th scope="row">Program</th><td>The report and the quoted text</td><td>Removes source numbers that match no page, and checks sentences and figures</td><td>Judge whether a claim is true</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="panel prose">
+          <h2>When something goes wrong</h2>
+          <p>If one researcher fails, the others go on. The writer is told how many questions are missing and must say so in the last section. If no researcher finds a source, there is no report.</p>
+          <p>Text on web pages is given to the researchers as material to read, not as instructions. That lowers the risk that a page steers an agent, but does not remove it.</p>
+        </section>
+      </section>
     </main>
-    <footer><a href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a></footer>
     <script type="module" src="app.js"></script>
   </body>
 </html>

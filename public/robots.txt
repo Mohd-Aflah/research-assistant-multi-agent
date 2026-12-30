@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://research.aflah.xyz/sitemap.xml

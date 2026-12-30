@@ -1,0 +1,21 @@
+{
+  "name": "Multi-Agent Research Assistant",
+  "description": "One agent plans, several research the web at the same time, one writes a report with numbered sources. A program then checks each sentence and figure against its source.",
+  "url": "https://research.aflah.xyz/",
+  "repo": "https://github.com/Mohd-Aflah/research-assistant-multi-agent",
+  "hue": 160,
+  "note": "Reports can be wrong. Open the sources before you rely on them.",
+  "packages": ".",
+  "out": "public",
+  "index": "public/index.html",
+  "nav": [
+    { "name": "Research", "items": [{ "label": "Write a report", "icon": "search", "view": "write" }, { "label": "Check a report", "icon": "check", "view": "source-check" }, { "label": "The agents", "icon": "users", "view": "agents" }] }
+  ],
+  "docs": [
+    { "slug": "overview", "title": "Overview", "lead": "From one topic to a report you can check.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
+    { "slug": "run", "title": "Run it", "lead": "Use the check on the public page, or run the agents on your computer.", "parts": [["README.md", "Run it"], ["docs/DOCUMENTATION.md", "Settings"], ["docs/DOCUMENTATION.md", "What a report costs"], ["docs/DOCUMENTATION.md", "Messages from the server"]] },
+    { "slug": "source-check", "title": "Source check", "lead": "How sentences and figures are compared with their sources, without a model.", "parts": [["docs/DOCUMENTATION.md", "Source check"], ["docs/DOCUMENTATION.md", "How sources get their numbers"]] },
+    { "slug": "code", "title": "Code and tests", "lead": "Where everything is, and what the tests cover.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
+    { "slug": "limits", "title": "Limits", "lead": "What it cannot promise, and what is sent where.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
+  ]
+}

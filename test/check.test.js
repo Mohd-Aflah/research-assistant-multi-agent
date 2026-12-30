@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { check } from '../src/check.js';
+import { check } from '../public/check.js';
 
 const quotes = ['Trees cooled streets by 2.5 degrees in 1,200 tests.', 'The plan costs 40 million.'];
 
