@@ -4,6 +4,7 @@
   "url": "https://research.aflah.xyz/",
   "repo": "https://github.com/Mohd-Aflah/research-assistant-multi-agent",
   "hue": 160,
+  "theme": "light",
   "note": "Reports can be wrong. Open the sources before you rely on them.",
   "packages": ".",
   "out": "public",
