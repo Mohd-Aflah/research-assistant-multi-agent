@@ -213,7 +213,7 @@ async function meet() {
       : "Claude answers. Each report uses several web searches and model calls, billed to your API account. Your topic is sent to Anthropic's API.");
 }
 $('where').onchange = meet;
-if (LOCAL) meet();
+if (LOCAL) void meet();
 else {
   $('run').disabled = $('topic').readOnly = true;
   $('about').textContent =

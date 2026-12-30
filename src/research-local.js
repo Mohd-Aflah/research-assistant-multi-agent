@@ -39,7 +39,7 @@ const flat = (s) => s.replace(/\s+/g, ' ').trim(),
 export const sentencesOf = (text) =>
   text
     .split(/\n+/)
-    .flatMap((p) => flat(p).match(/.+?[.!?]+["”’)]*(?=\s|$)|.+$/g) ?? [])
+    .flatMap((p) => flat(p).match(/(?:.+?[.!?]+["”’)]*(?=\s|$))|(?:.+$)/g) ?? [])
     .map((s) => s.trim())
     .filter((s) => s.length <= 600 && s.split(' ').length >= 5);
 
