@@ -29,19 +29,19 @@
 </div>
 <main id="main" tabindex="-1">
 <div class="docs">
-<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../source-check/">Source check</a><a href="../code/" aria-current="page">Code and tests</a><a href="../limits/">Limits</a></aside>
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../source-check/">Source check</a><a href="../code/" aria-current="page">Code and tests</a><a href="../paper/">Research paper</a><a href="../limits/">Limits</a></aside>
 <article class="prose">
 <h1>Code and tests</h1>
 <p class="lead">Where everything is, and what the tests cover.</p>
 <h2 id="files">Files</h2>
-<div class="scroll"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>src/research.js</code></td><td>Planner, researchers, numbering and writer</td></tr><tr><td><code>public/check.js</code></td><td>The source check, used by the server and the page</td></tr><tr><td><code>src/files.js</code></td><td>Hands out the files in <code>public/</code> and nothing else</td></tr><tr><td><code>src/local.js</code></td><td>Talks to the local model, checks its replies, and chooses between it and Claude</td></tr><tr><td><code>src/research-local.js</code></td><td>The same research in smaller steps, for the local model</td></tr><tr><td><code>src/sources.js</code></td><td>Fetches pages from Wikipedia and arXiv</td></tr><tr><td><code>src/server.js</code></td><td>Local web server</td></tr><tr><td><code>public/app.js</code></td><td>The page</td></tr><tr><td><code>public/example.js</code></td><td>The made-up run</td></tr><tr><td><code>public/kit/</code></td><td>Shared frame, typeface and icons</td></tr><tr><td><code>site/</code></td><td>Menu, address and chapters of the site, and <code>build.mjs</code>, which writes the documentation pages</td></tr><tr><td><code>standin/</code></td><td>A stand-in for Ollama, used by the tests</td></tr><tr><td><code>test/</code></td><td>Tests</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>src/research.js</code></td><td>Planner, researchers, numbering and writer</td></tr><tr><td><code>public/check.js</code></td><td>The source check, used by the server and the page</td></tr><tr><td><code>src/files.js</code></td><td>Hands out the files in <code>public/</code> and nothing else</td></tr><tr><td><code>src/local.js</code></td><td>Talks to the local model, checks its replies, and chooses between it and Claude</td></tr><tr><td><code>src/research-local.js</code></td><td>The same research in smaller steps, for the local model</td></tr><tr><td><code>src/sources.js</code></td><td>Fetches pages from Wikipedia and arXiv</td></tr><tr><td><code>src/server.js</code></td><td>Local web server</td></tr><tr><td><code>public/app.js</code></td><td>The page</td></tr><tr><td><code>public/example.js</code></td><td>The made-up run</td></tr><tr><td><code>public/kit/</code></td><td>Shared frame, typeface and icons</td></tr><tr><td><code>site/</code></td><td>Menu, address and chapters of the site, and <code>build.mjs</code>, which writes the documentation pages</td></tr><tr><td><code>docs/PAPER.md</code></td><td>The research paper: question, method, data, results, limits and references</td></tr><tr><td><code>standin/</code></td><td>A stand-in for Ollama, used by the tests</td></tr><tr><td><code>test/</code></td><td>Tests</td></tr><tr><td><code>research/</code></td><td>Mistakes planted in made-up and recorded text, to test the source check (<code>check.mjs</code>), and the results</td></tr></tbody></table></div>
 
 <h2 id="test-it">Test it</h2>
 <pre><code class="language-bash">npm test
 </code></pre>
 <p>The tests use stand-ins for Ollama and for the Claude API, so they need no model and cost nothing. They check the program, not the quality of real reports.</p>
 
-<p class="next"><a href="../source-check/">Back: Source check</a><a href="../limits/">Next: Limits</a></p>
+<p class="next"><a href="../source-check/">Back: Source check</a><a href="../paper/">Next: Research paper</a></p>
 </article>
 </div>
 </main>

@@ -1,0 +1,74 @@
+{
+  "about": "Mistakes planted by a program in sentences from recorded and made-up sources. No model wrote them.",
+  "sources": 10,
+  "sentences": 20,
+  "with_figure": 5,
+  "source_check": {
+    "nothing changed": {
+      "statements": 20,
+      "pointed_out_quote_is_sentence": 0,
+      "pointed_out_quote_is_page": 0
+    },
+    "first figure changed": {
+      "statements": 5,
+      "pointed_out_quote_is_sentence": 5,
+      "pointed_out_quote_is_page": 5
+    },
+    "two figures exchanged": {
+      "statements": 3,
+      "pointed_out_quote_is_sentence": 0,
+      "pointed_out_quote_is_page": 0
+    },
+    "source number left out": {
+      "statements": 20,
+      "pointed_out_quote_is_sentence": 20,
+      "pointed_out_quote_is_page": 20
+    },
+    "source number that does not exist": {
+      "statements": 20,
+      "pointed_out_quote_is_sentence": 20,
+      "pointed_out_quote_is_page": 20
+    },
+    "number of another source, figure in the sentence": {
+      "statements": 5,
+      "pointed_out_quote_is_sentence": 5,
+      "pointed_out_quote_is_page": 5
+    },
+    "number of another source, no figure": {
+      "statements": 15,
+      "pointed_out_quote_is_sentence": 0,
+      "pointed_out_quote_is_page": 0
+    },
+    "meaning turned round": {
+      "statements": 20,
+      "pointed_out_quote_is_sentence": 0,
+      "pointed_out_quote_is_page": 0
+    }
+  },
+  "facts": {
+    "the words of the source": {
+      "facts": 20,
+      "dropped": 0,
+      "replaced_by_source": 0,
+      "shown_as_written": 20
+    },
+    "first figure changed": {
+      "facts": 5,
+      "dropped": 0,
+      "replaced_by_source": 5,
+      "shown_as_written": 0
+    },
+    "sentence number that does not exist": {
+      "facts": 20,
+      "dropped": 20,
+      "replaced_by_source": 0,
+      "shown_as_written": 0
+    },
+    "meaning turned round": {
+      "facts": 20,
+      "dropped": 0,
+      "replaced_by_source": 0,
+      "shown_as_written": 20
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 Type a topic. One AI agent plans the questions, several research the web at the same time, and one writes a report with numbered sources. A program then checks every sentence and figure against the source it names.
 
-**Live:** https://research.aflah.xyz/ · **Documentation:** https://research.aflah.xyz/documentation/
+**Live:** https://research.aflah.xyz/ · **Documentation:** https://research.aflah.xyz/documentation/ · **Paper:** [docs/PAPER.md](docs/PAPER.md)
 
 ![A made-up run with its sources](docs/pictures/write.png)
 
@@ -89,6 +89,7 @@ The planner returns a title and questions. With Claude, each researcher searches
 | [Source check](https://research.aflah.xyz/documentation/source-check/) | How sentences and figures are compared with their sources, without a model. |
 | [Code and tests](https://research.aflah.xyz/documentation/code/) | Where everything is, and what the tests cover. |
 | [Limits](https://research.aflah.xyz/documentation/limits/) | What it cannot promise, and what is sent where. |
+| [Research paper](https://research.aflah.xyz/documentation/paper/) | Question, method, data, results, failures and references. |
 
 The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
 

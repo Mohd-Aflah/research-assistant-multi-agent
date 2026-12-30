@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" style="--h:160">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research paper | Multi-Agent Research Assistant</title>
+<meta name="description" content="Sources first: a research assistant whose statements are checked by a program.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://research.aflah.xyz/documentation/paper/">
+<meta property="og:title" content="Research paper | Multi-Agent Research Assistant"><meta property="og:description" content="Sources first: a research assistant whose statements are checked by a program."><meta property="og:image" content="https://research.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> Multi-Agent Research Assistant</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> Multi-Agent Research Assistant</a>
+  <nav aria-label="Main">
+    <div><p>Research</p><a href="../../" data-for="write"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg> Write a report</a><a href="../../#source-check" data-for="source-check"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/></svg> Check a report</a><a href="../../#agents" data-for="agents"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></svg> The agents</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/research-assistant-multi-agent"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>Reports can be wrong. Open the sources before you rely on them.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../source-check/">Source check</a><a href="../code/">Code and tests</a><a href="../paper/" aria-current="page">Research paper</a><a href="../limits/">Limits</a></aside>
+<article class="prose">
+<h1>Research paper</h1>
+<p class="lead">Sources first: a research assistant whose statements are checked by a program.</p>
+<p>Mohammed Aflah, 2026. Technical report, not peer reviewed.</p>
+
+<h2 id="abstract">Abstract</h2>
+<p>Language models can write a report on almost any topic, but they also make up facts and sources. This report describes a small research assistant that plans questions, reads sources, and writes a report with numbered citations. It can use a free model on the user&#39;s own computer or a paid model over the internet. The program, not the model, gives each source its number, removes numbers that belong to no source, and compares every figure with the text quoted from the named source. With the local model, the model may only point at numbered sentences, and the program copies their words. The checks were tested with mistakes planted by a program in 20 sentences from recorded and made-up sources. They pointed out every changed figure, missing source number and invented source number, with no false alarm on unchanged sentences. They found none of the statements whose meaning was turned round, and no wrong source when the sentence held no figure. The sample is small, and no language model took part in this test. The quality of real reports was not measured, neither with the local model nor with the paid one.</p>
+
+<h2 id="introduction">Introduction</h2>
+<p>A report with sources looks trustworthy. This is a problem when the sources do not say what the report claims, or do not exist. A reader would have to open every source to find out.</p>
+<p>Part of that work can be done by ordinary code. A program cannot judge whether a sentence is true. It can see whether a sentence names a source, whether that source is on the list, and whether a figure in the sentence also stands in the quoted text. These checks are cheap, always give the same answer, and do not depend on a second model.</p>
+<p>This report asks:</p>
+<ol>
+<li>How can the work be divided so that the model never decides what a source is or which number it has?</li>
+<li>Which kinds of mistake do simple checks find, and which do they miss?</li>
+</ol>
+<p>None of the parts is new. What is offered is a small and complete example that runs without an account, and a plain list of what its checks cannot see.</p>
+
+<h2 id="related-work">Related work</h2>
+<p>Lewis et al. joined a text generator with a search over documents, so that answers rest on retrieved text [1]. WebGPT let a model search the web and collect quotations for its answers [2]. STORM plans a long article through questions from several points of view before it writes [3]. The planner and researchers used here follow the same broad order, with much less effort for each question.</p>
+<p>Generated text often says things that its source does not [4, 5]. Gao et al. built a test for answers with citations and scored whether the cited passages support the statements [6]. Liu et al. checked search engines that write answers, and found that many statements were not fully supported by the pages they cited [7]. FActScore splits a long text into small facts and checks each one [8]. These methods judge meaning, with people or with a further model. The check here is weaker and simpler: it compares numbers and source marks only.</p>
+<p>Text from the web can also carry instructions meant for the model [9]. The prompts here say that sources are material and not instructions, but a prompt is not a safe barrier.</p>
+
+<h2 id="data">Data</h2>
+<p><strong>Live sources.</strong> With the local model the program reads the English Wikipedia and arXiv, or up to ten text files of the user, 2 MB together. For each question it fetches the openings of three Wikipedia articles, the whole text of the first, and the summaries of three arXiv papers. With the paid model, the web search of that service is used.</p>
+<p><strong>Test material.</strong> The measurement below uses three kinds of recorded or made-up text, all in the repository:</p>
+<div class="scroll"><table><thead><tr><th>Material</th><th>Origin</th><th>Licence</th></tr></thead><tbody><tr><td>Openings of three Wikipedia articles on city heat and trees, and one longer text</td><td>Fetched once on 30 December 2026 and shortened</td><td>CC BY-SA 4.0</td></tr><tr><td>Summaries of two arXiv papers</td><td>Fetched once on 30 December 2026, without author names</td><td>CC0 1.0</td></tr><tr><td>Four sources about a city that does not exist</td><td>Written for the example on the page</td><td>MIT</td></tr></tbody></table></div>
+<p>These ten pages give 20 different sentences of at least five words. Only five of them hold a figure.</p>
+
+<h2 id="method">Method</h2>
+<p><strong>Numbering.</strong> Each note carries the address of the page it came from. The program gives every address one number, shared by all questions. The writer sees only notes with these numbers. After writing, any number above the number of sources is removed and reported.</p>
+<p><strong>The paid path.</strong> One call makes three to five questions. Several researchers then search the web at the same time, with up to five searches in each call. Only pages that the service itself marks as cited become sources. One more call writes the report. If one researcher fails, the others go on and the report says what is missing.</p>
+<p><strong>The local path.</strong> Small models follow long instructions less well, so the work is cut into small steps:</p>
+<ol>
+<li>The model writes two or three questions with search words.</li>
+<li>The program fetches the pages and cuts them into sentences.</li>
+<li>The program scores each sentence by the words it shares with the question. A word counts more when few sentences hold it. The best sentences and the ones after them are kept, up to 24.</li>
+<li>The model gives the numbers of up to four sentences that help, and says each in its own words.</li>
+<li>The program copies the words of each sentence. A number that does not exist is dropped. If the model&#39;s wording holds a figure that the sentence does not, the words of the source are used instead.</li>
+<li>The model writes one short paragraph for each question and a short answer.</li>
+<li>The program writes the last part, on what is uncertain or was not answered.</li>
+</ol>
+<p>Every reply that should have a fixed form is checked against that form. After two wrong forms the program gives up with a message. The default model is Ministral 3 with 3 billion parameters [10].</p>
+<p><strong>The source check.</strong> After either path the report is split into sentences, without headings and without the last section. A sentence counts as sourced when it names a number on the list. Each figure in it must stand in the text quoted from the named source. Commas and leading zeros are ignored, and nothing else is converted. Sentences with no source or with an unknown figure are listed for the reader. They are not deleted.</p>
+
+<h2 id="experiments">Experiments</h2>
+<p><code>research/check.mjs</code> plants one mistake at a time in each of the 20 sentences and runs the real check on the result. The changes are made by rule, not picked by hand. A statement is &quot;pointed out&quot; when the check lists it for a second look. Each case was run twice: once when the quote is only the sentence itself, and once when it is the whole text of the page. The results of the two were the same.</p>
+<p>A second part gives the same kinds of mistake to step 5 of the local path, as if a model had made them.</p>
+<p>The kinds of mistake were chosen by someone who knows the code. The table therefore shows how the check behaves for each kind. It does not say how often real models make such mistakes. No baseline method was compared. Without the check, every statement would be shown with no remark.</p>
+<p>In addition, 41 automatic tests run the server against stand-ins for both models. They test the program, not the reports.</p>
+
+<h2 id="results">Results</h2>
+<p><strong>The source check</strong></p>
+<div class="scroll"><table><thead><tr><th>Change</th><th>Statements</th><th>Pointed out</th></tr></thead><tbody><tr><td>Nothing changed</td><td>20</td><td>0</td></tr><tr><td>First figure changed</td><td>5</td><td>5</td></tr><tr><td>Two figures in the sentence exchanged</td><td>3</td><td>0</td></tr><tr><td>Source number left out</td><td>20</td><td>20</td></tr><tr><td>Source number that does not exist</td><td>20</td><td>20</td></tr><tr><td>Number of another source, sentence with a figure</td><td>5</td><td>5</td></tr><tr><td>Number of another source, sentence without a figure</td><td>15</td><td>0</td></tr><tr><td>Meaning turned round (&quot;It is not true that ...&quot;)</td><td>20</td><td>0</td></tr></tbody></table></div>
+<p><strong>Step 5 of the local path</strong></p>
+<div class="scroll"><table><thead><tr><th>What the model says about a sentence</th><th>Facts</th><th>Dropped</th><th>Source words used instead</th><th>Shown as the model wrote it</th></tr></thead><tbody><tr><td>The words of the source</td><td>20</td><td>0</td><td>0</td><td>20</td></tr><tr><td>First figure changed</td><td>5</td><td>0</td><td>5</td><td>0</td></tr><tr><td>Sentence number that does not exist</td><td>20</td><td>20</td><td>0</td><td>0</td></tr><tr><td>Meaning turned round</td><td>20</td><td>0</td><td>0</td><td>20</td></tr></tbody></table></div>
+<p><strong>Not measured:</strong> whether real reports are correct, complete or useful, how often either model makes a mistake, how good the choice of sentences is, and how long a report takes. The local path has never been run with a real model.</p>
+
+<h2 id="discussion">Discussion</h2>
+<p>The answer to the first question is a strict division of work. The model chooses and words, and the program fetches, copies, numbers and compares. In this setting an invented source cannot appear in the report as a real one.</p>
+<p>The second table shows why this is not enough. The checks are complete for marks and nearly blind for meaning. A sentence that says the opposite of its source passes when it names that source and holds the same figures. Most sentences in the sample have no figure at all, and for these only the source number is checked. Two exchanged figures also pass, because the check looks at which figures occur and not at what they belong to.</p>
+<p>The comparison of figures is exact. From the way it works, two harmless forms will be pointed out: a rounded figure, and an amount such as 2.5 million written in full. Figures written as words are not seen at all. Nor are digits of other scripts, such as Hindi digits, because the code looks only for 0 to 9.</p>
+<p>The check is therefore best read as a filter for the reader&#39;s time. It says where to look first. It does not say that the rest is right.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The measurement has 20 sentences, five with a figure. It shows behaviour for each kind of mistake and gives no reliable rate.</li>
+<li>The mistakes were planted by a program. Real mistakes are often a mix of several kinds.</li>
+<li>The local path was tested only against a stand-in for the model service, and the paid path only against a stand-in as well.</li>
+<li>Wikipedia is written by volunteers, and many arXiv papers are not reviewed. Only summaries of papers are read.</li>
+<li>Search results quote only part of a page. A right figure can be missing from the quote.</li>
+<li>Sentence splitting is a simple rule and can go wrong at abbreviations.</li>
+<li>English is the only language that was considered.</li>
+</ul>
+
+<h2 id="ethics-and-safe-use">Ethics and safe use</h2>
+<p>A report must not be used for a medical, legal or financial decision without opening the sources. The page says so.</p>
+<p>With the local model, search words about the topic go to Wikipedia and arXiv, and nothing goes out when the user&#39;s own files are read. With the paid model, the topic is sent to that service. The program keeps to the request limits of the free sources, uses a plain name for itself, and sends no contact address unless the user sets one.</p>
+<p>The example city, its report and its sources are invented and marked as such on the page.</p>
+
+<h2 id="reproducing-this-work">Reproducing this work</h2>
+<p>With Node.js 22 or newer, and without a model or network:</p>
+<pre><code>npm install
+npm test
+node research/check.mjs
+</code></pre>
+<p>The last command takes a few seconds and writes <code>research/results.json</code>, which holds every number in the results above. To make a real report, install Ollama and follow the README. A first useful study would run a fixed list of topics with a real model and have people compare each sentence with its source.</p>
+
+<h2 id="references">References</h2>
+<ol>
+<li>P. Lewis, E. Perez, A. Piktus, and others. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. 2020. <a href="https://arxiv.org/abs/2005.11401">https://arxiv.org/abs/2005.11401</a></li>
+<li>R. Nakano, J. Hilton, S. Balaji, and others. WebGPT: Browser-assisted question-answering with human feedback. 2021. <a href="https://arxiv.org/abs/2112.09332">https://arxiv.org/abs/2112.09332</a></li>
+<li>Y. Shao, Y. Jiang, T. A. Kanell, P. Xu, O. Khattab, M. S. Lam. Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models. 2024. <a href="https://arxiv.org/abs/2402.14207">https://arxiv.org/abs/2402.14207</a></li>
+<li>J. Maynez, S. Narayan, B. Bohnet, R. McDonald. On Faithfulness and Factuality in Abstractive Summarization. 2020. <a href="https://arxiv.org/abs/2005.00661">https://arxiv.org/abs/2005.00661</a></li>
+<li>Z. Ji, N. Lee, R. Frieske, and others. Survey of Hallucination in Natural Language Generation. ACM Computing Surveys, 2022. <a href="https://doi.org/10.1145/3571730">https://doi.org/10.1145/3571730</a></li>
+<li>T. Gao, H. Yen, J. Yu, D. Chen. Enabling Large Language Models to Generate Text with Citations. 2023. <a href="https://arxiv.org/abs/2305.14627">https://arxiv.org/abs/2305.14627</a></li>
+<li>N. F. Liu, T. Zhang, P. Liang. Evaluating Verifiability in Generative Search Engines. 2023. <a href="https://arxiv.org/abs/2304.09848">https://arxiv.org/abs/2304.09848</a></li>
+<li>S. Min, K. Krishna, X. Lyu, and others. FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation. 2023. <a href="https://arxiv.org/abs/2305.14251">https://arxiv.org/abs/2305.14251</a></li>
+<li>K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, M. Fritz. Not what you&#39;ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. 2023. <a href="https://arxiv.org/abs/2302.12173">https://arxiv.org/abs/2302.12173</a></li>
+<li>A. H. Liu, K. Khandelwal, S. Subramanian, and others. Ministral 3. 2026. <a href="https://arxiv.org/abs/2601.08584">https://arxiv.org/abs/2601.08584</a></li>
+</ol>
+
+<p class="next"><a href="../code/">Back: Code and tests</a><a href="../limits/">Next: Limits</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>
