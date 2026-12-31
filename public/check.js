@@ -1,8 +1,13 @@
 // Checks a finished report against the quotes its sources gave. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 
-/** Splits a paragraph into sentences, keeping citation numbers with the sentence before them. */
+/**
+ * Splits a paragraph into sentences, keeping citation numbers with the sentence before them. A quotation mark or
+ * bracket that closes after the full stop belongs to the sentence. Citation numbers alone are not a sentence.
+ */
 const sentences = (paragraph) =>
-  (paragraph.match(/(?:[^.!?]|[.!?](?=[\w]))+[.!?]*(?:\s*\[\d+\])*/g) ?? []).map((s) => s.trim()).filter(Boolean);
+  (paragraph.match(/(?:[^.!?]|[.!?](?=[\w]))+[.!?]*["”’)]*(?:\s*\[\d+\])*/g) ?? [])
+    .map((s) => s.trim())
+    .filter((s) => s.replace(/\[\d+\]/g, '').trim());
 const citations = (sentence) => [...sentence.matchAll(/\[(\d+)\]/g)].map((m) => +m[1]);
 const figures = (text) =>
   (text.replace(/\[\d+\]/g, ' ').match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) =>

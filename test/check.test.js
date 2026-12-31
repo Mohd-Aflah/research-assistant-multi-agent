@@ -31,3 +31,16 @@ test('headings and the closing section on uncertainty are not claims', () => {
     2,
   );
 });
+test('a source number after a closing quotation mark stays with its sentence', () => {
+  const said = ['The mayor called it "a success for 40 streets."', 'Streets were cooler by 2.5 degrees.'];
+  const r = check('The mayor called it "a success for 40 streets." [1] Nobody counted the cars.', said);
+  assert.deepEqual([r.claims, r.cited, r.figures, r.found], [2, 1, 1, 1]);
+  assert.deepEqual(r.look, [{ text: 'Nobody counted the cars.', why: 'No source named' }]);
+  assert.deepEqual(check('Streets were cooler (by 2.5 degrees.) [2] Nobody knows why.', said).look, [
+    { text: 'Nobody knows why.', why: 'No source named' },
+  ]);
+});
+test('a line that holds only a source number is not a sentence', () => {
+  const r = check('Trees cool streets by 2.5 degrees.\n[1]', quotes);
+  assert.deepEqual([r.claims, r.cited], [1, 0]);
+});
