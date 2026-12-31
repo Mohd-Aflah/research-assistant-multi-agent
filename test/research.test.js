@@ -4,6 +4,7 @@ import http from 'node:http';
 import Anthropic from '@anthropic-ai/sdk';
 import { createServer } from '../src/server.js';
 import { number, invented } from '../src/research.js';
+import { check } from '../public/check.js';
 test('each page gets one number, shared between researchers', () => {
   const c = (u) => ({ url: u, title: u }),
     { sources, body } = number([
@@ -21,6 +22,8 @@ test('made-up citation numbers are found', () => assert.deepEqual(invented('a [1
 let calls = [],
   paused = false,
   broken = '',
+  planned = { title: 'T', questions: ['q1', 'q2', 'q3'] },
+  planEnds = 'end_turn',
   active = 0,
   peak = 0;
 const fake = http.createServer(async (q, r) => {
@@ -67,7 +70,10 @@ const fake = http.createServer(async (q, r) => {
     ev({ type: 'content_block_delta', index, delta: { type: 'text_delta', text } });
     ev({ type: 'content_block_stop', index });
   };
-  if (kind === 'plan') say(0, JSON.stringify({ title: 'T', questions: ['q1', 'q2', 'q3'] }));
+  if (kind === 'plan') {
+    say(0, JSON.stringify(planned));
+    stop = planEnds;
+  }
   if (kind === 'write') say(0, '## A\nFact [1] and [9].');
   if (kind === 'search') {
     if (b.messages[0].content === 'q1' && b.messages.length === 1) {
@@ -134,4 +140,66 @@ test('one failed researcher does not stop the rest, and the writer is told', asy
 test('a rejected key is explained', async () => {
   broken = 'all';
   assert.match((await run()).at(-1).error, /ANTHROPIC_API_KEY/);
+});
+test('the words quoted from one page are kept together for the source check', () => {
+  const c = (quote) => ({ url: 'https://x', title: 'X', quote }),
+    { sources } = number([
+      { question: 'a', notes: [{ text: 'One.', cites: [c('It cost 40 million.')] }] },
+      { question: 'b', notes: [{ text: 'Two.', cites: [c('It took 1,200 tests.'), { url: 'https://y', title: 'Y' }] }] },
+    ]),
+    quotes = sources.map((s) => s.quote);
+  assert.deepEqual(quotes, ['It cost 40 million.\nIt took 1,200 tests.\n', '']);
+  assert.deepEqual(check('It cost 40 million and took 1200 tests [1].', quotes).look, []);
+});
+test('a plan keeps at most five questions and leaves out empty ones', async () => {
+  broken = '';
+  planned = { title: 'T', questions: [' q4 ', '', 'q5', 'q6', 'q7', 'q8', 'q9'] };
+  const out = await run();
+  assert.deepEqual(out[0].plan.questions, ['q4', 'q5', 'q6', 'q7', 'q8']);
+  assert.equal(calls.filter((c) => c.tools).length, 5);
+  assert.equal(out.find((m) => m.sources).sources.length, 5);
+});
+test('a plan that is empty, cut off or in the wrong form stops the research with a message', async () => {
+  for (const [plan, ends] of [
+    [{ title: 'T', questions: [' ', ''] }, 'end_turn'],
+    [{ title: 'T', questions: ['q1'] }, 'max_tokens'],
+    ['Here is my plan', 'end_turn'],
+    [{ title: 'T', questions: [1, 2] }, 'end_turn'],
+  ]) {
+    [planned, planEnds] = [plan, ends];
+    assert.deepEqual(await run(), [{ error: 'The plan came back incomplete. Try again.' }]);
+    assert.equal(calls.length, 1);
+  }
+});
+test('a refusal by the model is said as it is', async () => {
+  [planned, planEnds] = [{ title: 'T', questions: ['q1'] }, 'refusal'];
+  assert.deepEqual(await run(), [{ error: 'The model declined to research this topic.' }]);
+});
+test('notes that cite no web page give no report', async () => {
+  [planned, planEnds] = [{ title: 'T', questions: ['q3'] }, 'end_turn'];
+  const out = await run();
+  assert.deepEqual(out.at(-1), { error: 'No usable sources were found. Try a more specific topic.' });
+  assert.equal(calls.filter((c) => !c.tools && !c.output_config.format).length, 0);
+});
+test('the server answers only to this computer and to its own page', async () => {
+  const ask = (headers, body = '{"topic":"city heat"}') =>
+    new Promise((done) =>
+      http
+        .request(base + '/api/research', { method: 'POST', headers }, async (r) => {
+          let text = '';
+          for await (const c of r) text += c;
+          done([r.statusCode, JSON.parse(text).error]);
+        })
+        .end(body),
+    );
+  calls = [];
+  assert.deepEqual(await ask({ host: 'research.example' }), [403, 'Open this app through localhost.']);
+  assert.deepEqual(await ask({ origin: 'https://research.example' }), [
+    403,
+    'Request blocked: it came from another site.',
+  ]);
+  assert.deepEqual(await ask({}, '{"topic":"ab"}'), [400, 'Type a topic first.']);
+  assert.deepEqual(await ask({}, JSON.stringify({ topic: 'x'.repeat(2001) })), [400, 'That topic is too long.']);
+  assert.deepEqual(await ask({}, 'not JSON'), [400, 'That request could not be read.']);
+  assert.equal(calls.length, 0);
 });
