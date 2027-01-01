@@ -69,7 +69,7 @@ A second part gives the same kinds of mistake to step 5 of the local path, as if
 
 The kinds of mistake were chosen by someone who knows the code. The table therefore shows how the check behaves for each kind. It does not say how often real models make such mistakes. No baseline method was compared. Without the check, every statement would be shown with no remark.
 
-In addition, 41 automatic tests run the server against stand-ins for both models. They test the program, not the reports.
+In addition, 52 automatic tests run the server against stand-ins for both models. They test the program, not the reports.
 
 ## Results
 
